@@ -28,8 +28,14 @@ El proyecto incluye un fichero de prueba basado en el formato del Anexo B. H1 tr
 
 `FicherosService.generarAgenda` guarda en UTF-8 las citas del día indicado, ordenadas por nombre de cliente. Cada línea contiene el nombre y el motivo. Si no hay citas, el fichero lo indica y muestra un total de cero.
 
-Para probar H1 y H2 desde IntelliJ, usa `ejemplos/clientes-ejemplo.json 2025-03-05` como argumentos de `Main`. El programa genera `agenda-2025-03-05.txt` en el directorio de trabajo. El segundo argumento indica la fecha y, si falta, se usa `2025-03-05`, la del ejemplo del enunciado.
+Usa `ejemplos/clientes-ejemplo.json 2025-03-05` como argumentos de `Main`. El programa genera `agenda-2025-03-05.txt` en el directorio de trabajo. El segundo argumento indica la fecha y, si falta, se usa `2025-03-05`, la del ejemplo del enunciado.
 
 ## Conexión JDBC
 
 Ejecuta `schema.sql` en MySQL para preparar `taller_clientes`. En **Run → Edit Configurations → Environment variables** de IntelliJ, configura `TALLER_DB_USER` y `TALLER_DB_PASSWORD` con tus credenciales locales. Por defecto se usa `root` con contraseña vacía y `jdbc:mysql://127.0.0.1:3306/taller_clientes`. Si tu conexión utiliza otro puerto o servidor, establece `TALLER_DB_URL`.
+
+## H3 · Importar clientes
+
+`JdbcService.importarClientes` recibe la lista de H1 e inserta los clientes que todavía no existen. Usa el nombre y la persona de contacto para detectar duplicados. Las consultas son parametrizadas y el lote se guarda dentro de una transacción.
+
+En una base de prueba vacía, `Main` inserta los dos clientes del ejemplo en la primera llamada y muestra cero en la segunda. La importación de H3 escribe en la tabla `cliente`. Las citas del JSON se usan para la agenda de H2.

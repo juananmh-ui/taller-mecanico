@@ -1,11 +1,14 @@
 package com.dam.taller;
 
+import com.dam.taller.data.jdbc.ConnectionFactory;
 import com.dam.taller.model.CitaRecord;
 import com.dam.taller.model.ClienteRecord;
 import com.dam.taller.service.FicherosService;
+import com.dam.taller.service.JdbcService;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
@@ -25,11 +28,21 @@ public class Main {
             System.out.printf("%nH2 generarAgenda%n");
             int citas = ficheros.generarAgenda(clientes, fecha, agenda);
             System.out.printf("Agenda generada: %s | Total de citas: %d%n", agenda, citas);
+
+            System.out.printf("%nH3 importarClientes%n");
+            JdbcService jdbc = new JdbcService(new ConnectionFactory());
+            int primeraImportacion = jdbc.importarClientes(clientes);
+            int segundaImportacion = jdbc.importarClientes(clientes);
+            System.out.printf("Primera importación: %d clientes insertados%n", primeraImportacion);
+            System.out.printf("Segunda importación: %d clientes insertados%n", segundaImportacion);
         } catch (IOException error) {
             System.err.println("Error al trabajar con los ficheros: " + error.getMessage());
             System.exit(1);
         } catch (DateTimeParseException error) {
             System.err.println("Fecha de agenda inválida. Usa el formato AAAA-MM-DD.");
+            System.exit(1);
+        } catch (SQLException error) {
+            System.err.println("Error de MySQL en H3: " + error.getMessage());
             System.exit(1);
         }
     }
