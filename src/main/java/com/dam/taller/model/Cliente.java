@@ -64,4 +64,8 @@ public class Cliente {
     public List<Cita> getCitas() {
         return List.copyOf(citas);
     }
+
+    void quitarCita(Cita cita) {
+        citas.remove(cita);
+    }
 }

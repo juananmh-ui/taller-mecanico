@@ -11,6 +11,11 @@ public class ClienteRepository implements Repository<Cliente> {
         sesion.persist(cliente);
     }
 
+    @Override
+    public Optional<Cliente> buscarPorId(Session sesion, int id) {
+        return Optional.ofNullable(sesion.find(Cliente.class, id));
+    }
+
     public Optional<Cliente> buscarFichaCompleta(Session sesion, int id) {
         return sesion.createSelectionQuery("""
                 select c from Cliente c

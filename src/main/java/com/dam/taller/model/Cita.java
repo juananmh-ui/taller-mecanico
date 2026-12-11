@@ -13,6 +13,7 @@ import lombok.Getter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Objects;
 
 @Getter
 @Entity
@@ -46,5 +47,14 @@ public class Cita {
 
     void asignarCliente(Cliente cliente) {
         this.cliente = cliente;
+    }
+
+    public void moverA(Cliente destino) {
+        if (Objects.equals(cliente.getId(), destino.getId())) {
+            return;
+        }
+        cliente.quitarCita(this);
+        cliente = null;
+        destino.agregarCita(this);
     }
 }

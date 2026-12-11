@@ -27,4 +27,16 @@ public class HibernateService {
     public Optional<Cliente> buscarFichaCompleta(int clienteId) {
         return sessionFactory.fromTransaction(sesion -> clientes.buscarFichaCompleta(sesion, clienteId));
     }
+
+    public boolean moverCita(int citaId, int clienteDestinoId) {
+        return sessionFactory.fromTransaction(sesion -> {
+            Cita cita = citas.buscarPorId(sesion, citaId).orElse(null);
+            Cliente destino = clientes.buscarPorId(sesion, clienteDestinoId).orElse(null);
+            if (cita == null || destino == null) {
+                return false;
+            }
+            cita.moverA(destino);
+            return true;
+        });
+    }
 }

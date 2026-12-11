@@ -43,21 +43,23 @@ public class Main {
             System.out.printf("Segunda importación: %d clientes insertados%n", segundaImportacion);
 
             System.out.printf("%nH4 registrarCita%n");
+            Integer idClienteImportado = null;
             if (clientes.isEmpty()) {
                 System.out.println("La prueba necesita un cliente del JSON.");
             } else {
                 ClienteRecord cliente = clientes.getFirst();
-                int id = jdbc.buscarIdCliente(cliente);
+                idClienteImportado = jdbc.buscarIdCliente(cliente);
                 CitaRecord nuevaCita = new CitaRecord(fecha, "Cambio de aceite", new BigDecimal("45.00"));
-                jdbc.registrarCita(id, nuevaCita);
-                System.out.printf("Cliente %d (%s) | Cita registrada | Última cita: %s%n", id, cliente.nombre(), fecha);
+                jdbc.registrarCita(idClienteImportado, nuevaCita);
+                System.out.printf("Cliente %d (%s) | Cita registrada | Última cita: %s%n",
+                        idClienteImportado, cliente.nombre(), fecha);
             }
 
             System.out.printf("%nH5 facturacionPorCliente%n");
             jdbc.facturacionPorCliente().forEach((id, total) ->
                     System.out.printf("Cliente %d | Total: %s EUR%n", id, total));
 
-            probarHibernate(fecha);
+            probarHibernate(fecha, idClienteImportado);
         } catch (IOException error) {
             System.err.println("Error al trabajar con los ficheros: " + error.getMessage());
             System.exit(1);
@@ -73,12 +75,13 @@ public class Main {
         }
     }
 
-    private static void probarHibernate(LocalDate fecha) {
+    private static void probarHibernate(LocalDate fecha, Integer idClienteImportado) {
         try {
             System.out.printf("%nH6 guardarClienteConCitas%n");
             HibernateService servicio = new HibernateService();
             Cliente cliente = new Cliente("Talleres Vega", "Empresa", fecha, "Sara Vega", "600000003");
-            cliente.agregarCita(new Cita(fecha, "Cambio de neumáticos", new BigDecimal("120.00")));
+            Cita citaTrasladada = new Cita(fecha, "Cambio de neumáticos", new BigDecimal("120.00"));
+            cliente.agregarCita(citaTrasladada);
             cliente.agregarCita(new Cita(fecha.plusDays(1), "Revisión general", new BigDecimal("80.00")));
             Cliente guardado = servicio.guardarClienteConCitas(cliente);
             System.out.printf("Cliente %d (%s) guardado con %d citas%n",
@@ -88,6 +91,18 @@ public class Main {
             servicio.buscarFichaCompleta(guardado.getId()).ifPresentOrElse(
                     Main::mostrarFicha,
                     () -> System.out.println("Cliente no encontrado."));
+
+            System.out.printf("%nH8 moverCita%n");
+            if (idClienteImportado == null) {
+                System.out.println("La prueba necesita un cliente del JSON como destino.");
+            } else {
+                boolean movida = servicio.moverCita(citaTrasladada.getId(), idClienteImportado);
+                System.out.printf("Cita %d | Origen: %d | Destino: %d | %s%n",
+                        citaTrasladada.getId(), guardado.getId(), idClienteImportado,
+                        movida ? "Traslado correcto" : "Sin cambios");
+                servicio.buscarFichaCompleta(guardado.getId()).ifPresent(Main::mostrarFicha);
+                servicio.buscarFichaCompleta(idClienteImportado).ifPresent(Main::mostrarFicha);
+            }
         } finally {
             SessionFactoryProvider.cerrar();
         }
