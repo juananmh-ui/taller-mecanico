@@ -20,7 +20,7 @@ El diseño inicial está en [Taller_Arquitectura_C1.pdf](documentacion/Taller_Ar
 
 1. Abre `pom.xml` como proyecto Maven en IntelliJ y usa un JDK 21 o posterior.
 2. Ejecuta `com.dam.taller.Main` desde IntelliJ con la raíz del proyecto como directorio de trabajo. `Main` carga el fichero `clientes.json` incluido en el proyecto.
-3. Para repetir la prueba con los datos de ejemplo, selecciona **Taller - Main (ejemplo)** en el desplegable de IntelliJ y pulsa **Run**. La primera historia muestra dos clientes, uno con una cita y otro sin citas.
+3. Selecciona **Taller - Main** en el desplegable de IntelliJ y pulsa **Run**. La primera historia muestra dos clientes, uno con una cita y otro sin citas.
 
 El proyecto incluye `clientes.json` con la estructura del Anexo B. El primer cliente reproduce el elemento que aparece en la hoja y el segundo permite probar una lista de citas vacía. H1 lee el JSON y mantiene el resultado en memoria.
 
@@ -36,7 +36,7 @@ Ejecuta `schema.sql` en MySQL una vez al preparar `taller_clientes`. El script i
 
 El archivo `schema.sql` contiene las instrucciones de creación. La base queda creada en el servidor MySQL después de ejecutar ese script. Los datos se incorporan mediante las historias de usuario al ejecutar `Main`.
 
-En **Run → Edit Configurations**, selecciona **Taller - Main (ejemplo)** y añade `TALLER_DB_USER` y `TALLER_DB_PASSWORD` en **Environment variables** con tus credenciales locales. Por defecto se usa `root` con contraseña vacía y `jdbc:mysql://127.0.0.1:3306/taller_clientes`. Si tu conexión utiliza otro puerto o servidor, establece `TALLER_DB_URL`.
+En **Run → Edit Configurations**, selecciona **Taller - Main** y añade `TALLER_DB_USER` y `TALLER_DB_PASSWORD` en **Environment variables** con tus credenciales locales. Por defecto se usa `root` con contraseña vacía y `jdbc:mysql://127.0.0.1:3306/taller_clientes`. Si tu conexión utiliza otro puerto o servidor, establece `TALLER_DB_URL`.
 
 ## H3 · Importar clientes
 

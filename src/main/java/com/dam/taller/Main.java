@@ -14,7 +14,6 @@ import org.hibernate.HibernateException;
 
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.sql.SQLException;
@@ -29,9 +28,6 @@ public class Main {
 
     public static void main(String[] args) {
         Path archivo = args.length == 0 ? Path.of("clientes.json") : Path.of(args[0]);
-        if (args.length == 0 && Files.notExists(archivo)) {
-            archivo = Path.of("ejemplos", "clientes-ejemplo.json");
-        }
         FicherosService ficheros = new FicherosService();
         System.out.println("H1 leerClientes");
         System.out.println("Fichero de clientes: " + archivo);
