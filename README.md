@@ -20,7 +20,7 @@ El diseño inicial está en [Taller_Arquitectura_C1.pdf](documentacion/Taller_Ar
 
 1. Abre `pom.xml` como proyecto Maven en IntelliJ y usa un JDK 21 o posterior.
 2. Pon `clientes.json` del Anexo B en la raíz y ejecuta `com.dam.taller.Main` desde IntelliJ. Usa la raíz del proyecto como directorio de trabajo.
-3. Para repetir la prueba con los datos de ejemplo, pon `ejemplos/clientes-ejemplo.json` en los argumentos de programa de la configuración de `Main`. Run mostrará dos clientes, uno con una cita y otro sin citas.
+3. Para repetir la prueba con los datos de ejemplo, selecciona **Taller - Main (ejemplo)** en el desplegable de IntelliJ y pulsa **Run**. La primera historia muestra dos clientes, uno con una cita y otro sin citas.
 
 El proyecto incluye un fichero de prueba basado en el formato del Anexo B. H1 trabaja con el fichero y mantiene el resultado en memoria.
 
@@ -34,7 +34,7 @@ Usa `ejemplos/clientes-ejemplo.json 2025-03-05` como argumentos de `Main`. El pr
 
 Ejecuta `schema.sql` en MySQL una vez al preparar `taller_clientes`. El script incluye las definiciones de `cliente` y `cita` del Anexo A.
 
-En **Run → Edit Configurations → Environment variables** de IntelliJ, configura `TALLER_DB_USER` y `TALLER_DB_PASSWORD` con tus credenciales locales. Por defecto se usa `root` con contraseña vacía y `jdbc:mysql://127.0.0.1:3306/taller_clientes`. Si tu conexión utiliza otro puerto o servidor, establece `TALLER_DB_URL`.
+En **Run → Edit Configurations**, selecciona **Taller - Main (ejemplo)** y añade `TALLER_DB_USER` y `TALLER_DB_PASSWORD` en **Environment variables** con tus credenciales locales. Por defecto se usa `root` con contraseña vacía y `jdbc:mysql://127.0.0.1:3306/taller_clientes`. Si tu conexión utiliza otro puerto o servidor, establece `TALLER_DB_URL`.
 
 ## H3 · Importar clientes
 
@@ -59,6 +59,6 @@ Cada ejecución de la demostración crea citas y un cliente de prueba. Para ver 
 
 ## Demostración
 
-- [Vídeo de H1 a H9](documentacion/Taller_Demostracion_H1_H9.mp4)
-- [Capturas de la ejecución](documentacion/capturas)
+- [Vídeo de H1 a H9 en IntelliJ IDEA](documentacion/Taller_IntelliJ_H1_H9.mp4)
+- [Capturas del panel Run para las nueve historias](documentacion/capturas-intellij)
 - [Guía de arquitectura, pruebas y defensa](documentacion/Taller_Hasta_H9.pdf)
