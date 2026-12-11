@@ -56,3 +56,9 @@ En una base de prueba vacía, `Main` inserta los dos clientes del ejemplo en la 
 Hibernate lee `src/main/resources/hibernate.cfg.xml` y valida el esquema de MySQL. Usa las mismas variables `TALLER_DB_*` que JDBC para apuntar a la misma base, con su propia sesión y transacción.
 
 Cada ejecución de la demostración crea citas y un cliente de prueba. Para ver los mismos totales y los ID del ejemplo, parte de una base de demostración vacía.
+
+## Demostración
+
+- [Vídeo de H1 a H9](documentacion/Taller_Demostracion_H1_H9.mp4)
+- [Capturas de la ejecución](documentacion/capturas)
+- [Guía de arquitectura, pruebas y defensa](documentacion/Taller_Hasta_H9.pdf)
