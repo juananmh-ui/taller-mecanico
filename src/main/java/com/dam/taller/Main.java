@@ -7,6 +7,7 @@ import com.dam.taller.service.FicherosService;
 import com.dam.taller.service.JdbcService;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -35,6 +36,17 @@ public class Main {
             int segundaImportacion = jdbc.importarClientes(clientes);
             System.out.printf("Primera importación: %d clientes insertados%n", primeraImportacion);
             System.out.printf("Segunda importación: %d clientes insertados%n", segundaImportacion);
+
+            System.out.printf("%nH4 registrarCita%n");
+            if (clientes.isEmpty()) {
+                System.out.println("La prueba necesita un cliente del JSON.");
+            } else {
+                ClienteRecord cliente = clientes.getFirst();
+                int id = jdbc.buscarIdCliente(cliente);
+                CitaRecord nuevaCita = new CitaRecord(fecha, "Cambio de aceite", new BigDecimal("45.00"));
+                jdbc.registrarCita(id, nuevaCita);
+                System.out.printf("Cliente %d (%s) | Cita registrada | Última cita: %s%n", id, cliente.nombre(), fecha);
+            }
         } catch (IOException error) {
             System.err.println("Error al trabajar con los ficheros: " + error.getMessage());
             System.exit(1);
@@ -42,7 +54,7 @@ public class Main {
             System.err.println("Fecha de agenda inválida. Usa el formato AAAA-MM-DD.");
             System.exit(1);
         } catch (SQLException error) {
-            System.err.println("Error de MySQL en H3: " + error.getMessage());
+            System.err.println("Error de MySQL: " + error.getMessage());
             System.exit(1);
         }
     }

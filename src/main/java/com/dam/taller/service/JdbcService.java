@@ -1,6 +1,7 @@
 package com.dam.taller.service;
 
 import com.dam.taller.data.jdbc.ConnectionFactory;
+import com.dam.taller.model.CitaRecord;
 import com.dam.taller.model.ClienteRecord;
 
 import java.sql.Connection;
@@ -11,6 +12,9 @@ import java.sql.Types;
 import java.util.List;
 
 public class JdbcService {
+    private static final String BUSCAR_CLIENTE = """
+            SELECT id FROM cliente WHERE nombre = ? AND persona_contacto = ? LIMIT 1
+            """;
     private final ConnectionFactory conexiones;
 
     public JdbcService(ConnectionFactory conexiones) {
@@ -18,11 +22,6 @@ public class JdbcService {
     }
 
     public int importarClientes(List<ClienteRecord> clientes) throws SQLException {
-        String consultar = """
-                SELECT 1 FROM cliente
-                WHERE nombre = ? AND persona_contacto = ?
-                LIMIT 1
-                """;
         String insertar = """
                 INSERT INTO cliente (nombre, tipo, fecha_alta, persona_contacto, telefono_contacto)
                 VALUES (?, ?, ?, ?, ?)
@@ -30,16 +29,12 @@ public class JdbcService {
 
         try (Connection conexion = conexiones.abrirConexion()) {
             conexion.setAutoCommit(false);
-            try (PreparedStatement consulta = conexion.prepareStatement(consultar);
+            try (PreparedStatement consulta = conexion.prepareStatement(BUSCAR_CLIENTE);
                  PreparedStatement alta = conexion.prepareStatement(insertar)) {
                 int insertados = 0;
                 for (ClienteRecord cliente : clientes) {
-                    consulta.setString(1, cliente.nombre());
-                    consulta.setString(2, cliente.personaContacto());
-                    try (ResultSet resultado = consulta.executeQuery()) {
-                        if (resultado.next()) {
-                            continue;
-                        }
+                    if (buscarIdCliente(consulta, cliente) != null) {
+                        continue;
                     }
                     alta.setString(1, cliente.nombre());
                     alta.setString(2, cliente.tipo());
@@ -51,13 +46,56 @@ public class JdbcService {
                 conexion.commit();
                 return insertados;
             } catch (SQLException error) {
-                try {
-                    conexion.rollback();
-                } catch (SQLException errorRollback) {
-                    error.addSuppressed(errorRollback);
-                }
+                revertir(conexion, error);
                 throw error;
             }
+        }
+    }
+
+    public Integer buscarIdCliente(ClienteRecord cliente) throws SQLException {
+        try (Connection conexion = conexiones.abrirConexion();
+             PreparedStatement consulta = conexion.prepareStatement(BUSCAR_CLIENTE)) {
+            return buscarIdCliente(consulta, cliente);
+        }
+    }
+
+    private Integer buscarIdCliente(PreparedStatement consulta, ClienteRecord cliente) throws SQLException {
+        consulta.setString(1, cliente.nombre());
+        consulta.setString(2, cliente.personaContacto());
+        try (ResultSet resultado = consulta.executeQuery()) {
+            return resultado.next() ? resultado.getInt("id") : null;
+        }
+    }
+
+    public void registrarCita(int clienteId, CitaRecord cita) throws SQLException {
+        String insertar = "INSERT INTO cita (fecha, motivo, importe, cliente_id) VALUES (?, ?, ?, ?)";
+        String actualizar = "UPDATE cliente SET ultima_cita = ? WHERE id = ?";
+        try (Connection conexion = conexiones.abrirConexion()) {
+            conexion.setAutoCommit(false);
+            try (PreparedStatement alta = conexion.prepareStatement(insertar);
+                 PreparedStatement cambio = conexion.prepareStatement(actualizar)) {
+                alta.setObject(1, cita.fecha(), Types.DATE);
+                alta.setString(2, cita.motivo());
+                alta.setBigDecimal(3, cita.importe());
+                alta.setInt(4, clienteId);
+                alta.executeUpdate();
+
+                cambio.setObject(1, cita.fecha(), Types.DATE);
+                cambio.setInt(2, clienteId);
+                cambio.executeUpdate();
+                conexion.commit();
+            } catch (SQLException error) {
+                revertir(conexion, error);
+                throw error;
+            }
+        }
+    }
+
+    private void revertir(Connection conexion, SQLException error) {
+        try {
+            conexion.rollback();
+        } catch (SQLException errorRollback) {
+            error.addSuppressed(errorRollback);
         }
     }
 }
