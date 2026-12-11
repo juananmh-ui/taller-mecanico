@@ -23,3 +23,9 @@ El diseño inicial está en [Taller_Arquitectura_C1.pdf](documentacion/Taller_Ar
 3. Para repetir la prueba con los datos de ejemplo, pon `ejemplos/clientes-ejemplo.json` en los argumentos de programa de la configuración de `Main`. Run mostrará dos clientes, uno con una cita y otro sin citas.
 
 El proyecto incluye un fichero de prueba basado en el formato del Anexo B. H1 trabaja con el fichero y mantiene el resultado en memoria.
+
+## H2 · Generar agenda
+
+`FicherosService.generarAgenda` guarda en UTF-8 las citas del día indicado, ordenadas por nombre de cliente. Cada línea contiene el nombre y el motivo. Si no hay citas, el fichero lo indica y muestra un total de cero.
+
+Para probar H1 y H2 desde IntelliJ, usa `ejemplos/clientes-ejemplo.json 2025-03-05` como argumentos de `Main`. El programa genera `agenda-2025-03-05.txt` en el directorio de trabajo. El segundo argumento indica la fecha y, si falta, se usa `2025-03-05`, la del ejemplo del enunciado.
