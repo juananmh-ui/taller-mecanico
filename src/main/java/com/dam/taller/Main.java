@@ -1,10 +1,15 @@
 package com.dam.taller;
 
+import com.dam.taller.data.hibernate.SessionFactoryProvider;
 import com.dam.taller.data.jdbc.ConnectionFactory;
+import com.dam.taller.model.Cita;
 import com.dam.taller.model.CitaRecord;
+import com.dam.taller.model.Cliente;
 import com.dam.taller.model.ClienteRecord;
 import com.dam.taller.service.FicherosService;
+import com.dam.taller.service.HibernateService;
 import com.dam.taller.service.JdbcService;
+import org.hibernate.HibernateException;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -51,6 +56,8 @@ public class Main {
             System.out.printf("%nH5 facturacionPorCliente%n");
             jdbc.facturacionPorCliente().forEach((id, total) ->
                     System.out.printf("Cliente %d | Total: %s EUR%n", id, total));
+
+            probarHibernate(fecha);
         } catch (IOException error) {
             System.err.println("Error al trabajar con los ficheros: " + error.getMessage());
             System.exit(1);
@@ -60,6 +67,24 @@ public class Main {
         } catch (SQLException error) {
             System.err.println("Error de MySQL: " + error.getMessage());
             System.exit(1);
+        } catch (HibernateException error) {
+            System.err.println("Error de Hibernate: " + error.getMessage());
+            System.exit(1);
+        }
+    }
+
+    private static void probarHibernate(LocalDate fecha) {
+        try {
+            System.out.printf("%nH6 guardarClienteConCitas%n");
+            HibernateService servicio = new HibernateService();
+            Cliente cliente = new Cliente("Talleres Vega", "Empresa", fecha, "Sara Vega", "600000003");
+            cliente.agregarCita(new Cita(fecha, "Cambio de neumáticos", new BigDecimal("120.00")));
+            cliente.agregarCita(new Cita(fecha.plusDays(1), "Revisión general", new BigDecimal("80.00")));
+            Cliente guardado = servicio.guardarClienteConCitas(cliente);
+            System.out.printf("Cliente %d (%s) guardado con %d citas%n",
+                    guardado.getId(), guardado.getNombre(), guardado.getCitas().size());
+        } finally {
+            SessionFactoryProvider.cerrar();
         }
     }
 
