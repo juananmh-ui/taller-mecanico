@@ -22,25 +22,25 @@ El diseño inicial está en [Taller_Arquitectura_C1.pdf](documentacion/Taller_Ar
 2. Ejecuta `com.dam.taller.Main` desde IntelliJ con la raíz del proyecto como directorio de trabajo. `Main` carga el fichero `clientes.json` incluido en el proyecto.
 3. Selecciona **Taller - Main** en el desplegable de IntelliJ y pulsa **Run**. La primera historia muestra dos clientes, uno con una cita y otro sin citas.
 
-El proyecto incluye `clientes.json` con la estructura del Anexo B. El primer cliente reproduce el elemento que aparece en la hoja y el segundo permite probar una lista de citas vacía. H1 lee el JSON y mantiene el resultado en memoria.
+El fichero `clientes.json` contiene los datos de los clientes y sus listas de citas. H1 lee el JSON y mantiene el resultado en memoria.
 
 ## H2 · Generar agenda
 
 `FicherosService.generarAgenda` guarda en UTF-8 las citas del día indicado, ordenadas por nombre de cliente. Cada línea contiene el nombre y el motivo. Si no hay citas, el fichero lo indica y muestra un total de cero.
 
-Usa `clientes.json 2025-03-05` como argumentos de `Main`. El programa genera `agenda-2025-03-05.txt` en el directorio de trabajo. El segundo argumento indica la fecha y, si falta, se usa `2025-03-05`, la del ejemplo del enunciado.
+Usa `clientes.json 2025-03-05` como argumentos de `Main`. El programa genera `agenda-2025-03-05.txt` en el directorio de trabajo. El segundo argumento indica la fecha y, si falta, se usa `2025-03-05`.
 
 ## Conexión JDBC
 
-Ejecuta `schema.sql` en MySQL una vez al preparar `taller_clientes`. El script incluye las definiciones de `cliente` y `cita` del Anexo A.
+Ejecuta `schema.sql` en MySQL una vez al preparar `taller_clientes`. El script define las tablas `cliente` y `cita` y su relación.
 
-El archivo `schema.sql` contiene las instrucciones de creación. La base queda creada en el servidor MySQL después de ejecutar ese script. Los datos se incorporan mediante las historias de usuario al ejecutar `Main`.
+Las operaciones de `Main` incorporan los datos a la base y consultan los resultados.
 
 En **Run → Edit Configurations**, selecciona **Taller - Main** y añade `TALLER_DB_USER` y `TALLER_DB_PASSWORD` en **Environment variables** con tus credenciales locales. Por defecto se usa `root` con contraseña vacía y `jdbc:mysql://127.0.0.1:3306/taller_clientes`. Si tu conexión utiliza otro puerto o servidor, establece `TALLER_DB_URL`.
 
 ## H3 · Importar clientes
 
-`JdbcService.importarMascotas` recibe la lista de clientes de H1 e inserta los que todavía no existen. El nombre del método sigue la foto de la historia H3, que usa «importarMascotas» para la importación de clientes. `importarClientes` conserva el nombre que figura en el esquema y llama al mismo método. Se usan el nombre y la persona de contacto para detectar duplicados. Las consultas son parametrizadas y el lote se guarda dentro de una transacción.
+`JdbcService.importarMascotas` recibe la lista de clientes de H1 e inserta los que todavía no existen. `importarClientes` llama al mismo método. Se usan el nombre y la persona de contacto para detectar duplicados. Las consultas son parametrizadas y el lote se guarda dentro de una transacción.
 
 En una base de prueba vacía, `Main` inserta los dos clientes del ejemplo en la primera llamada y muestra cero en la segunda. La importación de H3 escribe en la tabla `cliente`. Las citas del JSON se usan para la agenda de H2.
 
@@ -65,4 +65,4 @@ Cada ejecución de la demostración crea citas y un cliente de prueba. Para ver 
 
 - [Vídeo de H1 a H9 en IntelliJ IDEA](documentacion/Taller_IntelliJ_H1_H9.mp4)
 - [Capturas del panel Run para las nueve historias](documentacion/capturas-intellij)
-- [Guía de arquitectura, pruebas y defensa](documentacion/Taller_Hasta_H9.pdf)
+- [Guía de arquitectura y pruebas](documentacion/Taller_Hasta_H9.pdf)
