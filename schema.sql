@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS taller_clientes;
 USE taller_clientes;
 
-CREATE TABLE IF NOT EXISTS cliente (
+CREATE TABLE cliente (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(80) NOT NULL,
     tipo VARCHAR(30) NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS cliente (
     ultima_cita DATE
 );
 
-CREATE TABLE IF NOT EXISTS cita (
+CREATE TABLE cita (
     id INT AUTO_INCREMENT PRIMARY KEY,
     fecha DATE NOT NULL,
     motivo VARCHAR(100),

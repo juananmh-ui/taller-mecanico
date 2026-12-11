@@ -32,7 +32,9 @@ Usa `ejemplos/clientes-ejemplo.json 2025-03-05` como argumentos de `Main`. El pr
 
 ## Conexión JDBC
 
-Ejecuta `schema.sql` en MySQL para preparar `taller_clientes`. En **Run → Edit Configurations → Environment variables** de IntelliJ, configura `TALLER_DB_USER` y `TALLER_DB_PASSWORD` con tus credenciales locales. Por defecto se usa `root` con contraseña vacía y `jdbc:mysql://127.0.0.1:3306/taller_clientes`. Si tu conexión utiliza otro puerto o servidor, establece `TALLER_DB_URL`.
+Ejecuta `schema.sql` en MySQL una vez al preparar `taller_clientes`. El script incluye las definiciones de `cliente` y `cita` del Anexo A.
+
+En **Run → Edit Configurations → Environment variables** de IntelliJ, configura `TALLER_DB_USER` y `TALLER_DB_PASSWORD` con tus credenciales locales. Por defecto se usa `root` con contraseña vacía y `jdbc:mysql://127.0.0.1:3306/taller_clientes`. Si tu conexión utiliza otro puerto o servidor, establece `TALLER_DB_URL`.
 
 ## H3 · Importar clientes
 
