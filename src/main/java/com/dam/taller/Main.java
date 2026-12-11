@@ -83,8 +83,25 @@ public class Main {
             Cliente guardado = servicio.guardarClienteConCitas(cliente);
             System.out.printf("Cliente %d (%s) guardado con %d citas%n",
                     guardado.getId(), guardado.getNombre(), guardado.getCitas().size());
+
+            System.out.printf("%nH7 buscarFichaCompleta%n");
+            servicio.buscarFichaCompleta(guardado.getId()).ifPresentOrElse(
+                    Main::mostrarFicha,
+                    () -> System.out.println("Cliente no encontrado."));
         } finally {
             SessionFactoryProvider.cerrar();
+        }
+    }
+
+    private static void mostrarFicha(Cliente cliente) {
+        System.out.printf("Ficha %d | %s | %s | Alta: %s%n",
+                cliente.getId(), cliente.getNombre(), cliente.getTipo(), cliente.getFechaAlta());
+        System.out.printf("Contacto: %s | Teléfono: %s | Última cita: %s%n",
+                cliente.getPersonaContacto(), cliente.getTelefonoContacto(), cliente.getUltimaCita());
+        System.out.printf("Citas de la ficha: %d%n", cliente.getCitas().size());
+        for (Cita cita : cliente.getCitas()) {
+            System.out.printf("  Cita %d | %s | %s | %s EUR%n",
+                    cita.getId(), cita.getFecha(), cita.getMotivo(), cita.getImporte());
         }
     }
 

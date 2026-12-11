@@ -7,6 +7,8 @@ import com.dam.taller.model.Cita;
 import com.dam.taller.model.Cliente;
 import org.hibernate.SessionFactory;
 
+import java.util.Optional;
+
 public class HibernateService {
     private final SessionFactory sessionFactory = SessionFactoryProvider.getSessionFactory();
     private final ClienteRepository clientes = new ClienteRepository();
@@ -20,5 +22,9 @@ public class HibernateService {
             }
             return cliente;
         });
+    }
+
+    public Optional<Cliente> buscarFichaCompleta(int clienteId) {
+        return sessionFactory.fromTransaction(sesion -> clientes.buscarFichaCompleta(sesion, clienteId));
     }
 }
