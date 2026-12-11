@@ -22,7 +22,7 @@ El diseño inicial está en [Taller_Arquitectura_C1.pdf](documentacion/Taller_Ar
 2. Ejecuta `com.dam.taller.Main` desde IntelliJ con la raíz del proyecto como directorio de trabajo. Si está `clientes.json` del Anexo B en la raíz, `Main` lo usa. Si falta, carga `ejemplos/clientes-ejemplo.json`.
 3. Para repetir la prueba con los datos de ejemplo, selecciona **Taller - Main (ejemplo)** en el desplegable de IntelliJ y pulsa **Run**. La primera historia muestra dos clientes, uno con una cita y otro sin citas.
 
-El proyecto incluye un fichero de prueba basado en el formato del Anexo B. H1 trabaja con el fichero y mantiene el resultado en memoria.
+El proyecto incluye un fichero de prueba basado en el Anexo B. El primer cliente reproduce el elemento que aparece en la hoja y el segundo permite probar una lista de citas vacía. El enunciado también menciona un `clientes.json` entregado con el examen. Si se dispone de ese archivo, debe colocarse en la raíz y ejecutarse `Main` sin argumentos para trabajar con sus datos. H1 lee el JSON y mantiene el resultado en memoria.
 
 ## H2 · Generar agenda
 
@@ -34,6 +34,8 @@ Usa `ejemplos/clientes-ejemplo.json 2025-03-05` como argumentos de `Main`. El pr
 
 Ejecuta `schema.sql` en MySQL una vez al preparar `taller_clientes`. El script incluye las definiciones de `cliente` y `cita` del Anexo A.
 
+El archivo `schema.sql` contiene las instrucciones de creación. La base queda creada en el servidor MySQL después de ejecutar ese script. Los datos se incorporan mediante las historias de usuario al ejecutar `Main`.
+
 En **Run → Edit Configurations**, selecciona **Taller - Main (ejemplo)** y añade `TALLER_DB_USER` y `TALLER_DB_PASSWORD` en **Environment variables** con tus credenciales locales. Por defecto se usa `root` con contraseña vacía y `jdbc:mysql://127.0.0.1:3306/taller_clientes`. Si tu conexión utiliza otro puerto o servidor, establece `TALLER_DB_URL`.
 
 ## H3 · Importar clientes
@@ -43,6 +45,8 @@ En **Run → Edit Configurations**, selecciona **Taller - Main (ejemplo)** y añ
 En una base de prueba vacía, `Main` inserta los dos clientes del ejemplo en la primera llamada y muestra cero en la segunda. La importación de H3 escribe en la tabla `cliente`. Las citas del JSON se usan para la agenda de H2.
 
 ## H4 a H9 · Citas y consultas
+
+H4 y H5 se implementan en `src/main/java/com/dam/taller/service/JdbcService.java`. Sus pruebas se ejecutan desde `Main` después de H3.
 
 | Historia | Qué comprueba `Main` |
 | --- | --- |
