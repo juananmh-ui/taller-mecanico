@@ -19,16 +19,16 @@ El diseño inicial está en [Taller_Arquitectura_C1.pdf](documentacion/Taller_Ar
 `FicherosService.leerClientes(Path)` carga en memoria los clientes y sus citas con Jackson. El módulo `JavaTimeModule` interpreta las fechas ISO como `LocalDate`. Los importes se representan mediante `BigDecimal`.
 
 1. Abre `pom.xml` como proyecto Maven en IntelliJ y usa un JDK 21 o posterior.
-2. Ejecuta `com.dam.taller.Main` desde IntelliJ con la raíz del proyecto como directorio de trabajo. Si está `clientes.json` del Anexo B en la raíz, `Main` lo usa. Si falta, carga `ejemplos/clientes-ejemplo.json`.
+2. Ejecuta `com.dam.taller.Main` desde IntelliJ con la raíz del proyecto como directorio de trabajo. `Main` carga el fichero `clientes.json` incluido en el proyecto.
 3. Para repetir la prueba con los datos de ejemplo, selecciona **Taller - Main (ejemplo)** en el desplegable de IntelliJ y pulsa **Run**. La primera historia muestra dos clientes, uno con una cita y otro sin citas.
 
-El proyecto incluye un fichero de prueba basado en el Anexo B. El primer cliente reproduce el elemento que aparece en la hoja y el segundo permite probar una lista de citas vacía. El enunciado también menciona un `clientes.json` entregado con el examen. Si se dispone de ese archivo, debe colocarse en la raíz y ejecutarse `Main` sin argumentos para trabajar con sus datos. H1 lee el JSON y mantiene el resultado en memoria.
+El proyecto incluye `clientes.json` con la estructura del Anexo B. El primer cliente reproduce el elemento que aparece en la hoja y el segundo permite probar una lista de citas vacía. H1 lee el JSON y mantiene el resultado en memoria.
 
 ## H2 · Generar agenda
 
 `FicherosService.generarAgenda` guarda en UTF-8 las citas del día indicado, ordenadas por nombre de cliente. Cada línea contiene el nombre y el motivo. Si no hay citas, el fichero lo indica y muestra un total de cero.
 
-Usa `ejemplos/clientes-ejemplo.json 2025-03-05` como argumentos de `Main`. El programa genera `agenda-2025-03-05.txt` en el directorio de trabajo. El segundo argumento indica la fecha y, si falta, se usa `2025-03-05`, la del ejemplo del enunciado.
+Usa `clientes.json 2025-03-05` como argumentos de `Main`. El programa genera `agenda-2025-03-05.txt` en el directorio de trabajo. El segundo argumento indica la fecha y, si falta, se usa `2025-03-05`, la del ejemplo del enunciado.
 
 ## Conexión JDBC
 

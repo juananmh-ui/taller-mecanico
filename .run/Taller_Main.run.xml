@@ -2,7 +2,7 @@
   <configuration default="false" name="Taller - Main (ejemplo)" type="Application" factoryName="Application">
     <option name="MAIN_CLASS_NAME" value="com.dam.taller.Main" />
     <module name="taller-mecanico" />
-    <option name="PROGRAM_PARAMETERS" value="ejemplos/clientes-ejemplo.json 2025-03-05" />
+    <option name="PROGRAM_PARAMETERS" value="clientes.json 2025-03-05" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
     <method v="2">
       <option name="Make" enabled="true" />
