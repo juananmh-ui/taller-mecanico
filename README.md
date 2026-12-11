@@ -2,15 +2,15 @@
 
 Juan Antonio Moreno Hevilla
 
-Proyecto Maven de Java 21 para gestionar los clientes y las citas de un taller mecánico.
+Proyecto Maven de Java 21 para gestionar los clientes y las citas de un taller mecánico. `Main` demuestra H1 a H9 en orden.
 
 ## Arquitectura
 
-- `Main` será el punto de entrada para probar las historias en orden.
-- `model` contiene los records de entrada y alojará las entidades `Cliente` y `Cita`.
-- `service` reúne los servicios de ficheros, JDBC e Hibernate descritos en el esquema.
-- `data.jdbc` y `data.hibernate` son los paquetes previstos para los accesos independientes a MySQL.
-- `Cliente` y `Cita` tendrán una relación bidireccional de uno a muchos mediante `cita.cliente_id`.
+- `Main` es el punto de entrada para probar las historias en orden.
+- `model` contiene los records y las entidades `Cliente` y `Cita`.
+- `service` reúne `FicherosService`, `JdbcService` y `HibernateService`.
+- `data.jdbc` abre conexiones JDBC. `data.hibernate` contiene el proveedor de sesiones y los repositorios.
+- `Cliente` y `Cita` tienen una relación bidireccional de uno a muchos mediante `cita.cliente_id`.
 
 El diseño inicial está en [Taller_Arquitectura_C1.pdf](documentacion/Taller_Arquitectura_C1.pdf).
 
@@ -41,3 +41,18 @@ En **Run → Edit Configurations → Environment variables** de IntelliJ, config
 `JdbcService.importarClientes` recibe la lista de H1 e inserta los clientes que todavía no existen. Usa el nombre y la persona de contacto para detectar duplicados. Las consultas son parametrizadas y el lote se guarda dentro de una transacción.
 
 En una base de prueba vacía, `Main` inserta los dos clientes del ejemplo en la primera llamada y muestra cero en la segunda. La importación de H3 escribe en la tabla `cliente`. Las citas del JSON se usan para la agenda de H2.
+
+## H4 a H9 · Citas y consultas
+
+| Historia | Qué comprueba `Main` |
+| --- | --- |
+| H4 `registrarCita` | Inserta una cita y actualiza `ultima_cita` en la misma transacción JDBC. |
+| H5 `facturacionPorCliente` | Consulta la suma de citas por ID de cliente. Los clientes sin citas aparecen con total cero. |
+| H6 `guardarClienteConCitas` | Guarda con Hibernate a Talleres Vega y sus dos citas en una transacción. |
+| H7 `buscarFichaCompleta` | Recupera al cliente con sus citas mediante `LEFT JOIN FETCH`. |
+| H8 `moverCita` | Mueve la cita de 120,00 EUR a Transportes Lara y vuelve a mostrar ambas fichas. |
+| H9 `citasCaras` | Con un mínimo de 45,00 EUR, imprime 120,00 y 80,00 EUR, con su cliente y persona de contacto. |
+
+Hibernate lee `src/main/resources/hibernate.cfg.xml` y valida el esquema de MySQL. Usa las mismas variables `TALLER_DB_*` que JDBC para apuntar a la misma base, con su propia sesión y transacción.
+
+Cada ejecución de la demostración crea citas y un cliente de prueba. Para ver los mismos totales y los ID del ejemplo, parte de una base de demostración vacía.

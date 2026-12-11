@@ -3,6 +3,7 @@ package com.dam.taller;
 import com.dam.taller.data.hibernate.SessionFactoryProvider;
 import com.dam.taller.data.jdbc.ConnectionFactory;
 import com.dam.taller.model.Cita;
+import com.dam.taller.model.CitaCara;
 import com.dam.taller.model.CitaRecord;
 import com.dam.taller.model.Cliente;
 import com.dam.taller.model.ClienteRecord;
@@ -102,6 +103,14 @@ public class Main {
                         movida ? "Traslado correcto" : "Sin cambios");
                 servicio.buscarFichaCompleta(guardado.getId()).ifPresent(Main::mostrarFicha);
                 servicio.buscarFichaCompleta(idClienteImportado).ifPresent(Main::mostrarFicha);
+            }
+
+            BigDecimal minimo = new BigDecimal("45.00");
+            System.out.printf("%nH9 citasCaras | Importe superior a %s EUR%n", minimo);
+            System.out.println("Fecha | Motivo | Importe | Cliente | Contacto");
+            for (CitaCara cita : servicio.citasCaras(minimo)) {
+                System.out.printf("%s | %s | %s EUR | %s | %s%n",
+                        cita.fecha(), cita.motivo(), cita.importe(), cita.nombreCliente(), cita.personaContacto());
             }
         } finally {
             SessionFactoryProvider.cerrar();

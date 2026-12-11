@@ -4,9 +4,12 @@ import com.dam.taller.data.hibernate.SessionFactoryProvider;
 import com.dam.taller.data.hibernate.repository.CitaRepository;
 import com.dam.taller.data.hibernate.repository.ClienteRepository;
 import com.dam.taller.model.Cita;
+import com.dam.taller.model.CitaCara;
 import com.dam.taller.model.Cliente;
 import org.hibernate.SessionFactory;
 
+import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 public class HibernateService {
@@ -38,5 +41,9 @@ public class HibernateService {
             cita.moverA(destino);
             return true;
         });
+    }
+
+    public List<CitaCara> citasCaras(BigDecimal minimo) {
+        return sessionFactory.fromTransaction(sesion -> citas.citasCaras(sesion, minimo));
     }
 }
