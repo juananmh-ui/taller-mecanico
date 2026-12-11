@@ -21,8 +21,12 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class Main {
+    private static final Logger REGISTRO_HIBERNATE = Logger.getLogger("org.hibernate");
+
     public static void main(String[] args) {
         Path archivo = args.length == 0 ? Path.of("clientes.json") : Path.of(args[0]);
         if (args.length == 0 && Files.notExists(archivo)) {
@@ -86,6 +90,7 @@ public class Main {
     }
 
     private static void probarHibernate(LocalDate fecha, Integer idClienteImportado) {
+        REGISTRO_HIBERNATE.setLevel(Level.SEVERE);
         try {
             System.out.printf("%nH6 guardarClienteConCitas%n");
             HibernateService servicio = new HibernateService();
