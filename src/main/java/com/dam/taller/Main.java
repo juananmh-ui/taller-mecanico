@@ -47,6 +47,10 @@ public class Main {
                 jdbc.registrarCita(id, nuevaCita);
                 System.out.printf("Cliente %d (%s) | Cita registrada | Última cita: %s%n", id, cliente.nombre(), fecha);
             }
+
+            System.out.printf("%nH5 facturacionPorCliente%n");
+            jdbc.facturacionPorCliente().forEach((id, total) ->
+                    System.out.printf("Cliente %d | Total: %s EUR%n", id, total));
         } catch (IOException error) {
             System.err.println("Error al trabajar con los ficheros: " + error.getMessage());
             System.exit(1);

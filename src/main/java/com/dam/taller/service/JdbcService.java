@@ -4,12 +4,15 @@ import com.dam.taller.data.jdbc.ConnectionFactory;
 import com.dam.taller.model.CitaRecord;
 import com.dam.taller.model.ClienteRecord;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class JdbcService {
     private static final String BUSCAR_CLIENTE = """
@@ -89,6 +92,23 @@ public class JdbcService {
                 throw error;
             }
         }
+    }
+
+    public Map<Integer, BigDecimal> facturacionPorCliente() throws SQLException {
+        String sql = """
+                SELECT cl.id, COALESCE(SUM(ci.importe), 0.00) AS total
+                FROM cliente cl LEFT JOIN cita ci ON ci.cliente_id = cl.id
+                GROUP BY cl.id ORDER BY cl.id
+                """;
+        Map<Integer, BigDecimal> totales = new LinkedHashMap<>();
+        try (Connection conexion = conexiones.abrirConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql);
+             ResultSet resultado = consulta.executeQuery()) {
+            while (resultado.next()) {
+                totales.put(resultado.getInt("id"), resultado.getBigDecimal("total"));
+            }
+        }
+        return totales;
     }
 
     private void revertir(Connection conexion, SQLException error) {
