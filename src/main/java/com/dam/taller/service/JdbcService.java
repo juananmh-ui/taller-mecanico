@@ -25,6 +25,10 @@ public class JdbcService {
     }
 
     public int importarClientes(List<ClienteRecord> clientes) throws SQLException {
+        return importarMascotas(clientes);
+    }
+
+    public int importarMascotas(List<ClienteRecord> clientes) throws SQLException {
         String insertar = """
                 INSERT INTO cliente (nombre, tipo, fecha_alta, persona_contacto, telefono_contacto)
                 VALUES (?, ?, ?, ?, ?)

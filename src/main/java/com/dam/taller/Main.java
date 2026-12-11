@@ -46,10 +46,10 @@ public class Main {
             int citas = ficheros.generarAgenda(clientes, fecha, agenda);
             System.out.printf("Agenda generada: %s | Total de citas: %d%n", agenda, citas);
 
-            System.out.printf("%nH3 importarClientes%n");
+            System.out.printf("%nH3 importarMascotas (clientes del taller)%n");
             JdbcService jdbc = new JdbcService(new ConnectionFactory());
-            int primeraImportacion = jdbc.importarClientes(clientes);
-            int segundaImportacion = jdbc.importarClientes(clientes);
+            int primeraImportacion = jdbc.importarMascotas(clientes);
+            int segundaImportacion = jdbc.importarMascotas(clientes);
             System.out.printf("Primera importación: %d clientes insertados%n", primeraImportacion);
             System.out.printf("Segunda importación: %d clientes insertados%n", segundaImportacion);
 

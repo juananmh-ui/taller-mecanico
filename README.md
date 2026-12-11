@@ -40,7 +40,7 @@ En **Run → Edit Configurations**, selecciona **Taller - Main (ejemplo)** y añ
 
 ## H3 · Importar clientes
 
-`JdbcService.importarClientes` recibe la lista de H1 e inserta los clientes que todavía no existen. Usa el nombre y la persona de contacto para detectar duplicados. Las consultas son parametrizadas y el lote se guarda dentro de una transacción.
+`JdbcService.importarMascotas` recibe la lista de clientes de H1 e inserta los que todavía no existen. El nombre del método sigue la foto de la historia H3, que usa «importarMascotas» para la importación de clientes. `importarClientes` conserva el nombre que figura en el esquema y llama al mismo método. Se usan el nombre y la persona de contacto para detectar duplicados. Las consultas son parametrizadas y el lote se guarda dentro de una transacción.
 
 En una base de prueba vacía, `Main` inserta los dos clientes del ejemplo en la primera llamada y muestra cero en la segunda. La importación de H3 escribe en la tabla `cliente`. Las citas del JSON se usan para la agenda de H2.
 
