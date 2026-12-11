@@ -1,0 +1,24 @@
+[
+  {
+    "nombre": "Transportes Lara",
+    "tipo": "Empresa",
+    "fechaAlta": "2020-09-01",
+    "personaContacto": "Elena Lara",
+    "telefonoContacto": "600000001",
+    "citas": [
+      {
+        "fecha": "2025-03-05",
+        "motivo": "Revisión de frenos",
+        "importe": 120.00
+      }
+    ]
+  },
+  {
+    "nombre": "Ana García",
+    "tipo": "Particular",
+    "fechaAlta": "2025-03-01",
+    "personaContacto": "Ana García",
+    "telefonoContacto": "600000002",
+    "citas": []
+  }
+]

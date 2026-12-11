@@ -13,3 +13,13 @@ Proyecto Maven de Java 21 para gestionar los clientes y las citas de un taller m
 - `Cliente` y `Cita` tendrán una relación bidireccional de uno a muchos mediante `cita.cliente_id`.
 
 El diseño inicial está en [Taller_Arquitectura_C1.pdf](documentacion/Taller_Arquitectura_C1.pdf).
+
+## H1 · Leer clientes
+
+`FicherosService.leerClientes(Path)` carga en memoria los clientes y sus citas con Jackson. El módulo `JavaTimeModule` interpreta las fechas ISO como `LocalDate`. Los importes se representan mediante `BigDecimal`.
+
+1. Abre `pom.xml` como proyecto Maven en IntelliJ y usa un JDK 21 o posterior.
+2. Pon `clientes.json` del Anexo B en la raíz y ejecuta `com.dam.taller.Main` desde IntelliJ. Usa la raíz del proyecto como directorio de trabajo.
+3. Para repetir la prueba con los datos de ejemplo, pon `ejemplos/clientes-ejemplo.json` en los argumentos de programa de la configuración de `Main`. Run mostrará dos clientes, uno con una cita y otro sin citas.
+
+El proyecto incluye un fichero de prueba basado en el formato del Anexo B. H1 trabaja con el fichero y mantiene el resultado en memoria.
