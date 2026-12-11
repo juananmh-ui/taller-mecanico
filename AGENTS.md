@@ -11,3 +11,10 @@
 - Mantén `Main` como punto de prueba. En cada historia incorpora su prueba y ejecuta el recorrido anterior antes de preparar el commit.
 - Usa `model` para los records del JSON y las entidades, `service` para los tres servicios y `data` para las conexiones y repositorios cuando correspondan.
 - Conserva los nombres de métodos de las historias y la estructura de datos de los anexos. Mantén separados el acceso a ficheros, las operaciones JDBC y las operaciones Hibernate.
+
+## Evaluación y entrega
+
+- La arquitectura en papel cuenta un 30 % y se entrega al profesor antes de programar. Los requisitos funcionales cuentan un 30 %, las buenas prácticas, simplicidad y coherencia con clase un 20 %, y la organización del proyecto y del repositorio un 20 %.
+- La IA está permitida. La defensa individual puede incluir explicar o modificar el código después de la entrega. El factor de autoría (×1, ×0,5 o ×0,25) se aplica a funcionalidad, buenas prácticas y repositorio. El peso del diseño en papel se calcula aparte.
+- Después de cada historia, registra qué hace, qué resultado demuestra su funcionamiento y en qué método se puede hacer un cambio. Prioriza soluciones sencillas que sigan los apuntes y los ejemplos de clase.
+- La Parte 2 se entrega con la URL del repositorio público de GitHub y un vídeo que muestre la aplicación funcionando. Mantén los commits por historia y las instrucciones de ejecución en el README.
