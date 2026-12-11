@@ -19,7 +19,7 @@ El diseño inicial está en [Taller_Arquitectura_C1.pdf](documentacion/Taller_Ar
 `FicherosService.leerClientes(Path)` carga en memoria los clientes y sus citas con Jackson. El módulo `JavaTimeModule` interpreta las fechas ISO como `LocalDate`. Los importes se representan mediante `BigDecimal`.
 
 1. Abre `pom.xml` como proyecto Maven en IntelliJ y usa un JDK 21 o posterior.
-2. Pon `clientes.json` del Anexo B en la raíz y ejecuta `com.dam.taller.Main` desde IntelliJ. Usa la raíz del proyecto como directorio de trabajo.
+2. Ejecuta `com.dam.taller.Main` desde IntelliJ con la raíz del proyecto como directorio de trabajo. Si está `clientes.json` del Anexo B en la raíz, `Main` lo usa. Si falta, carga `ejemplos/clientes-ejemplo.json`.
 3. Para repetir la prueba con los datos de ejemplo, selecciona **Taller - Main (ejemplo)** en el desplegable de IntelliJ y pulsa **Run**. La primera historia muestra dos clientes, uno con una cita y otro sin citas.
 
 El proyecto incluye un fichero de prueba basado en el formato del Anexo B. H1 trabaja con el fichero y mantiene el resultado en memoria.

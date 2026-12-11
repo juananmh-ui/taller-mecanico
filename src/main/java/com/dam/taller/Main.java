@@ -14,6 +14,8 @@ import org.hibernate.HibernateException;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -23,8 +25,12 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         Path archivo = args.length == 0 ? Path.of("clientes.json") : Path.of(args[0]);
+        if (args.length == 0 && Files.notExists(archivo)) {
+            archivo = Path.of("ejemplos", "clientes-ejemplo.json");
+        }
         FicherosService ficheros = new FicherosService();
         System.out.println("H1 leerClientes");
+        System.out.println("Fichero de clientes: " + archivo);
 
         try {
             List<ClienteRecord> clientes = ficheros.leerClientes(archivo);
@@ -61,6 +67,9 @@ public class Main {
                     System.out.printf("Cliente %d | Total: %s EUR%n", id, total));
 
             probarHibernate(fecha, idClienteImportado);
+        } catch (NoSuchFileException error) {
+            System.err.println("No se encuentra el fichero de clientes: " + archivo.toAbsolutePath());
+            System.exit(1);
         } catch (IOException error) {
             System.err.println("Error al trabajar con los ficheros: " + error.getMessage());
             System.exit(1);
